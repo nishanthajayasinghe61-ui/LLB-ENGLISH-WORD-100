@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLB Entrance English Vocabulary — Interactive MCQ Quiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    }
+    .sinhala-text {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-amber-500 text-slate-950 p-2 rounded-xl shadow-sm">
+          <!-- Scales of Justice SVG Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Sri Lanka LLB Entrance Prep</h1>
+          <p class="text-xs text-slate-300 sinhala-text">නීතිවේදී ප්‍රවේශ විභාග ඉංග්‍රීසි වචන 100 — MCQ Quiz</p>
+        </div>
+      </div>
+      <button id="headerHomeBtn" onclick="returnToHome()" class="hidden text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl border border-slate-700 transition font-medium sinhala-text">
+        මුල් පිටුවට (Home)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 1. START / SETUP SCREEN ==================== -->
+    <section id="setupScreen" class="animate-fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-900 p-6 sm:p-8 text-white">
+          <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            100 Essential Legal &amp; Academic Words
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 sinhala-text leading-snug">
+            LLB ප්‍රවේශ විභාග ඉංග්‍රීසි වචන මාලාව පුහුණු වන්න
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base sinhala-text leading-relaxed">
+            නීතිය, ආණ්ඩුක්‍රමය සහ විභාග Comprehension කොටස් සඳහා අත්‍යවශ්‍ය ඉංග්‍රීසි වචන 100, සිංහල උච්චාරණය සහ ශබ්ද උච්චාරණය (Audio) සමඟින් ඔබේ දැනුම පරීක්ෂා කරන්න.
+          </p>
+        </div>
+
+        <!-- Configuration Form -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Category Selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-3 sinhala-text">
+              1. විෂය කාණ්ඩය තෝරන්න (Select Category):
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="categoryGrid">
+              <button type="button" data-category="all" class="cat-btn active text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition flex items-start gap-3">
+                <div class="mt-0.5 text-indigo-600 font-bold text-lg">📚</div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base">All 100 Words (සියලුම වචන)</div>
+                  <div class="text-xs text-slate-500 sinhala-text mt-0.5">කාණ්ඩ 3ටම අදාළ වචන 100ම</div>
+                </div>
+              </button>
+
+              <button type="button" data-category="law" class="cat-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition flex items-start gap-3">
+                <div class="mt-0.5 text-indigo-600 font-bold text-lg">⚖️</div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base">Law &amp; Judiciary (නීතිය සහ අධිකරණය)</div>
+                  <div class="text-xs text-slate-500 sinhala-text mt-0.5">වචන 46ක් ඇතුළත් වේ</div>
+                </div>
+              </button>
+
+              <button type="button" data-category="governance" class="cat-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition flex items-start gap-3">
+                <div class="mt-0.5 text-indigo-600 font-bold text-lg">🏛️</div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base">Governance &amp; Politics (දේශපාලනය)</div>
+                  <div class="text-xs text-slate-500 sinhala-text mt-0.5">වචන 24ක් ඇතුළත් වේ</div>
+                </div>
+              </button>
+
+              <button type="button" data-category="academic" class="cat-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition flex items-start gap-3">
+                <div class="mt-0.5 text-indigo-600 font-bold text-lg">🎓</div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base">Advanced Academic (උසස් ඉංග්‍රීසි වචන)</div>
+                  <div class="text-xs text-slate-500 sinhala-text mt-0.5">වචන 30ක් ඇතුළත් වේ</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Length Selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-3 sinhala-text">
+              2. ප්‍රශ්න ගණන තෝරන්න (Number of Questions):
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="lengthGrid">
+              <button type="button" data-length="10" class="len-btn active py-3 px-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 font-bold text-indigo-900 text-sm sm:text-base transition text-center">
+                10 Questions
+              </button>
+              <button type="button" data-length="25" class="len-btn py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white font-bold text-slate-700 text-sm sm:text-base transition text-center">
+                25 Questions
+              </button>
+              <button type="button" data-length="50" class="len-btn py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white font-bold text-slate-700 text-sm sm:text-base transition text-center">
+                50 Questions
+              </button>
+              <button type="button" data-length="all" class="len-btn py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white font-bold text-slate-700 text-sm sm:text-base transition text-center">
+                All (සියල්ල)
+              </button>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <div class="pt-2">
+            <button type="button" onclick="startQuiz()" class="w-full py-4 px-6 bg-indigo-700 hover:bg-indigo-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg rounded-xl shadow-lg shadow-indigo-700/20 transition flex items-center justify-center gap-2 sinhala-text">
+              <span>ප්‍රශ්න පත්‍රය ආරම්භ කරන්න (Start Quiz)</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="quizScreen" class="hidden animate-fade-in space-y-5">
+      <!-- Top Status & Progress Bar -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="questionCounterBadge" class="bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-lg">
+              Question 1 / 10
+            </span>
+            <span id="categoryBadge" class="bg-slate-100 text-slate-600 text-xs font-medium px-2.5 py-1 rounded-lg hidden sm:inline-block">
+              Law &amp; Judiciary
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-sm font-bold">
+            <span class="text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+              ✓ ලකුණු (Score): <span id="liveScore">0</span>
+            </span>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progressBar" class="bg-indigo-600 h-full transition-all duration-300 rounded-full" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2 sinhala-text">
+          පහත ඉංග්‍රීසි වචනයට වඩාත් නිවැරදි සිංහල අර්ථය තෝරන්න:
+        </p>
+
+        <!-- Word + Sinhala Pronunciation + Audio Button -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+          <div>
+            <h2 id="currentWord" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Acquit
+            </h2>
+            <div class="mt-1.5 flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-400 uppercase">උච්චාරණය:</span>
+              <span id="currentPronunciation" class="text-base sm:text-lg font-bold text-rose-700 bg-rose-50 px-3 py-0.5 rounded-lg border border-rose-100 sinhala-text">
+                ඇක්විට්
+              </span>
+            </div>
+          </div>
+
+          <button type="button" onclick="speakCurrentWord()" id="audioBtn" title="Listen to pronunciation" class="flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-semibold px-4 py-3 rounded-xl border border-indigo-200 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-sm">Listen</span>
+          </button>
+        </div>
+
+        <!-- 4 MCQ Options -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Options injected dynamically via JS -->
+        </div>
+
+        <!-- Instant Feedback Banner -->
+        <div id="feedbackBanner" class="hidden mt-5 p-4 rounded-xl text-sm font-medium sinhala-text"></div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" id="skipBtn" onclick="skipQuestion()" class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition sinhala-text">
+            මඟ හරින්න (Skip)
+          </button>
+
+          <button type="button" id="nextBtn" onclick="nextQuestion()" class="hidden px-6 py-3 bg-indigo-700 hover:bg-indigo-800 text-white text-sm sm:text-base font-bold rounded-xl shadow-md transition flex items-center gap-2 sinhala-text">
+            <span id="nextBtnText">ඊළඟ ප්‍රශ්නය (Next)</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FINAL RESULTS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 p-6 sm:p-8 text-center text-white">
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Quiz Completed — ප්‍රතිඵල සාරාංශය</p>
+          <div class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-indigo-600/30 border-4 border-amber-400 my-3">
+            <span id="finalPercentage" class="text-3xl font-extrabold text-white">80%</span>
+          </div>
+          <h2 id="finalGradeTitle" class="text-xl sm:text-2xl font-bold sinhala-text mt-2">
+            ඉතා විශිෂ්ටයි! (Excellent!)
+          </h2>
+          <p id="finalGradeDesc" class="text-slate-300 text-sm sinhala-text mt-1 max-w-lg mx-auto">
+            ඔබ LLB ප්‍රවේශ විභාග ඉංග්‍රීසි වචන මාලාව පිළිබඳ ඉහළ දැනුමක් පෙන්නුම් කර ඇත.
+          </p>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-6">
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <div class="text-xs text-slate-400 sinhala-text">මුළු ප්‍රශ්න</div>
+              <div id="statTotal" class="text-lg sm:text-xl font-bold text-white mt-0.5">10</div>
+            </div>
+            <div class="bg-emerald-950/60 p-3 rounded-xl border border-emerald-800/60">
+              <div class="text-xs text-emerald-300 sinhala-text">නිවැරදි</div>
+              <div id="statCorrect" class="text-lg sm:text-xl font-bold text-emerald-400 mt-0.5">8</div>
+            </div>
+            <div class="bg-rose-950/60 p-3 rounded-xl border border-rose-800/60">
+              <div class="text-xs text-rose-300 sinhala-text">වැරදි / මඟහැරි</div>
+              <div id="statWrong" class="text-lg sm:text-xl font-bold text-rose-400 mt-0.5">2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-3 justify-center">
+          <button type="button" onclick="retakeSameQuiz()" class="px-6 py-3 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl shadow-sm transition sinhala-text">
+            නැවත උත්සාහ කරන්න (Retake Quiz)
+          </button>
+          <button type="button" onclick="returnToHome()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-xl border border-slate-300 transition sinhala-text">
+            වෙනත් කාණ්ඩයක් තෝරන්න (Change Settings)
+          </button>
+        </div>
+
+        <!-- Review Wrong Answers Section -->
+        <div id="reviewSection" class="p-6 sm:p-8">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2 sinhala-text">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
+            වැරදුණු හෝ මඟහැරුණු වචන නැවත අධ්‍යයනය කරන්න (Review Mistakes):
+          </h3>
+          <div id="wrongAnswersList" class="space-y-3">
+            <!-- Wrong items injected here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-5 text-xs text-slate-400 border-t border-slate-200 bg-white mt-auto sinhala-text">
+    Sri Lanka LLB Entrance Examination — English Vocabulary Interactive Study Tool
+  </footer>
+
+  <!-- JavaScript Application Logic & Complete 100-Word Dataset -->
+  <script>
+    // Complete dataset of 100 LLB Entrance English Words with Sinhala pronunciation and meaning
+    const VOCAB_DATA = [
+      // 1. Law & Judiciary (46 words)
+      { id: 1, category: "law", categoryLabel: "Law & Judiciary", word: "Acquit", pron: "ඇක්විට්", meaning: "නිදොස් කොට නිදහස් කරනවා" },
+      { id: 2, category: "law", categoryLabel: "Law & Judiciary", word: "Adjudicate", pron: "අජූඩිකේට්", meaning: "විනිශ්චය කරනවා / තීන්දු කරනවා" },
+      { id: 3, category: "law", categoryLabel: "Law & Judiciary", word: "Affidavit", pron: "ඇෆිඩේවිට්", meaning: "දිවුරුම් ප්‍රකාශය" },
+      { id: 4, category: "law", categoryLabel: "Law & Judiciary", word: "Alibi", pron: "ඇලිබයි", meaning: "වරද සිදුවන අවස්ථාවේ වෙනත් තැනක සිටි බවට වන සාක්ෂිය" },
+      { id: 5, category: "law", categoryLabel: "Law & Judiciary", word: "Allegation", pron: "ඇලිගේෂන්", meaning: "චෝදනාව (ඔප්පු නොකළ)" },
+      { id: 6, category: "law", categoryLabel: "Law & Judiciary", word: "Amnesty", pron: "ඇම්නස්ටි", meaning: "පොදු සමාව" },
+      { id: 7, category: "law", categoryLabel: "Law & Judiciary", word: "Appeal", pron: "අපීල්", meaning: "අභියාචනය" },
+      { id: 8, category: "law", categoryLabel: "Law & Judiciary", word: "Arbitration", pron: "ආබිට්‍රේෂන්", meaning: "බේරුම්කරණය" },
+      { id: 9, category: "law", categoryLabel: "Law & Judiciary", word: "Bail", pron: "බේල්", meaning: "ඇප" },
+      { id: 10, category: "law", categoryLabel: "Law & Judiciary", word: "Breach", pron: "බ්‍රීච්", meaning: "කඩ කිරීම (නීතියක් හෝ ගිවිසුමක්)" },
+      { id: 11, category: "law", categoryLabel: "Law & Judiciary", word: "Clemency", pron: "ක්ලෙමන්සි", meaning: "දයාව / දඬුවම් ලිහිල් කිරීම" },
+      { id: 12, category: "law", categoryLabel: "Law & Judiciary", word: "Compensate", pron: "කොම්පෙන්සේට්", meaning: "වන්දි ගෙවනවා" },
+      { id: 13, category: "law", categoryLabel: "Law & Judiciary", word: "Convict", pron: "කන්වික්ට්", meaning: "වරදකරු කරනවා" },
+      { id: 14, category: "law", categoryLabel: "Law & Judiciary", word: "Custody", pron: "කස්ටඩි", meaning: "අත්අඩංගුව / භාරකාරත්වය" },
+      { id: 15, category: "law", categoryLabel: "Law & Judiciary", word: "Defendant", pron: "ඩිෆෙන්ඩන්ට්", meaning: "විත්තිකරු" },
+      { id: 16, category: "law", categoryLabel: "Law & Judiciary", word: "Detention", pron: "ඩිටෙන්ෂන්", meaning: "රඳවා තබා ගැනීම" },
+      { id: 17, category: "law", categoryLabel: "Law & Judiciary", word: "Dispute", pron: "ඩිස්පියුට්", meaning: "ආරවුල / මතභේදය" },
+      { id: 18, category: "law", categoryLabel: "Law & Judiciary", word: "Enact", pron: "ඉනැක්ට්", meaning: "නීතියක් පනවනවා" },
+      { id: 19, category: "law", categoryLabel: "Law & Judiciary", word: "Evidence", pron: "එවිඩන්ස්", meaning: "සාක්ෂි" },
+      { id: 20, category: "law", categoryLabel: "Law & Judiciary", word: "Extradition", pron: "එක්ස්ට්‍රඩිෂන්", meaning: "පිටුවහල් කිරීම (වෙනත් රටකට නීතිය හමුවට භාර දීම)" },
+      { id: 21, category: "law", categoryLabel: "Law & Judiciary", word: "Felony", pron: "ෆෙලනි", meaning: "බරපතල අපරාධය" },
+      { id: 22, category: "law", categoryLabel: "Law & Judiciary", word: "Fraud", pron: "ෆ්‍රෝඩ්", meaning: "වංචාව" },
+      { id: 23, category: "law", categoryLabel: "Law & Judiciary", word: "Immunity", pron: "ඉමියුනිටි", meaning: "මුක්තිය (නීතියෙන් ලැබෙන ආරක්ෂාව)" },
+      { id: 24, category: "law", categoryLabel: "Law & Judiciary", word: "Impeach", pron: "ඉම්පීච්", meaning: "දෝෂාභියෝගයකට ලක් කරනවා" },
+      { id: 25, category: "law", categoryLabel: "Law & Judiciary", word: "Indict", pron: "ඉන්ඩයිට්", meaning: "අධිචෝදනා ගොනු කරනවා" },
+      { id: 26, category: "law", categoryLabel: "Law & Judiciary", word: "Injunction", pron: "ඉන්ජන්ක්ෂන්", meaning: "අතුරු තහනම් නියෝගය" },
+      { id: 27, category: "law", categoryLabel: "Law & Judiciary", word: "Jurisdiction", pron: "ජූරිස්ඩික්ෂන්", meaning: "අධිකරණ බලය / බල ප්‍රදේශය" },
+      { id: 28, category: "law", categoryLabel: "Law & Judiciary", word: "Lawsuit", pron: "ලෝසූට්", meaning: "නඩුව" },
+      { id: 29, category: "law", categoryLabel: "Law & Judiciary", word: "Litigation", pron: "ලිටිගේෂන්", meaning: "නඩු පැවරීම / නීතිමය ක්‍රියාමාර්ගය" },
+      { id: 30, category: "law", categoryLabel: "Law & Judiciary", word: "Negligence", pron: "නෙග්ලිජන්ස්", meaning: "නොසැලකිලිමත්කම" },
+      { id: 31, category: "law", categoryLabel: "Law & Judiciary", word: "Oath", pron: "ඕත්", meaning: "දිවුරුම" },
+      { id: 32, category: "law", categoryLabel: "Law & Judiciary", word: "Offense", pron: "ඔෆෙන්ස්", meaning: "වරද" },
+      { id: 33, category: "law", categoryLabel: "Law & Judiciary", word: "Pardon", pron: "පාඩන්", meaning: "සමාව දීම" },
+      { id: 34, category: "law", categoryLabel: "Law & Judiciary", word: "Perjury", pron: "පර්ජරි", meaning: "අධිකරණය ඉදිරියේ බොරු සාක්ෂි දීම" },
+      { id: 35, category: "law", categoryLabel: "Law & Judiciary", word: "Plaintiff", pron: "ප්ලේන්ටිෆ්", meaning: "පැමිණිලිකරු" },
+      { id: 36, category: "law", categoryLabel: "Law & Judiciary", word: "Precedent", pron: "ප්‍රෙසිඩන්ට්", meaning: "පූර්වාදර්ශය (පෙර නඩු තීන්දුවක්)" },
+      { id: 37, category: "law", categoryLabel: "Law & Judiciary", word: "Prosecute", pron: "ප්‍රොසිකියුට්", meaning: "නඩු පවරනවා" },
+      { id: 38, category: "law", categoryLabel: "Law & Judiciary", word: "Ratify", pron: "රැටිෆයි", meaning: "අනුමත කරනවා (ගිවිසුමක් හෝ නීතියක්)" },
+      { id: 39, category: "law", categoryLabel: "Law & Judiciary", word: "Repeal", pron: "රිපීල්", meaning: "නීතියක් අවලංගු කරනවා" },
+      { id: 40, category: "law", categoryLabel: "Law & Judiciary", word: "Statute", pron: "ස්ටැචූට්", meaning: "පනත / ලිඛිත නීතිය" },
+      { id: 41, category: "law", categoryLabel: "Law & Judiciary", word: "Subpoena", pron: "සබ්පීනා", meaning: "අධිකරණයට පැමිණෙන ලෙස නිකුත් කරන සිතාසිය" },
+      { id: 42, category: "law", categoryLabel: "Law & Judiciary", word: "Sue", pron: "සූ", meaning: "නඩු දමනවා" },
+      { id: 43, category: "law", categoryLabel: "Law & Judiciary", word: "Testimony", pron: "ටෙස්ටිමනි", meaning: "සාක්ෂි ප්‍රකාශය" },
+      { id: 44, category: "law", categoryLabel: "Law & Judiciary", word: "Tribunal", pron: "ට්‍රයිබියුනල්", meaning: "විනිශ්චය සභාව" },
+      { id: 45, category: "law", categoryLabel: "Law & Judiciary", word: "Verdict", pron: "වර්ඩික්ට්", meaning: "තීන්දුව" },
+      { id: 46, category: "law", categoryLabel: "Law & Judiciary", word: "Warrant", pron: "වොරන්ට්", meaning: "වරෙන්තුව" },
+
+      // 2. Governance & Politics (24 words)
+      { id: 47, category: "governance", categoryLabel: "Governance & Politics", word: "Abolish", pron: "අබොලිෂ්", meaning: "අහෝසි කරනවා" },
+      { id: 48, category: "governance", categoryLabel: "Governance & Politics", word: "Amendment", pron: "අමෙන්ඩ්මන්ට්", meaning: "සංශෝධනය" },
+      { id: 49, category: "governance", categoryLabel: "Governance & Politics", word: "Autonomy", pron: "ඕටොනමි", meaning: "ස්වාධීනත්වය / ස්වයං පාලනය" },
+      { id: 50, category: "governance", categoryLabel: "Governance & Politics", word: "Bureaucracy", pron: "බියුරොක්‍රසි", meaning: "නිලධාරිවාදය" },
+      { id: 51, category: "governance", categoryLabel: "Governance & Politics", word: "Coalition", pron: "කෝඅලිෂන්", meaning: "සභාගය / සන්ධානය" },
+      { id: 52, category: "governance", categoryLabel: "Governance & Politics", word: "Constitution", pron: "කොන්ස්ටිටියුෂන්", meaning: "ආණ්ඩුක්‍රම ව්‍යවස්ථාව" },
+      { id: 53, category: "governance", categoryLabel: "Governance & Politics", word: "Coup", pron: "කූ", meaning: "කුමන්ත්‍රණය (බලය අල්ලා ගැනීම)" },
+      { id: 54, category: "governance", categoryLabel: "Governance & Politics", word: "Decree", pron: "ඩික්‍රී", meaning: "නියෝගය / ආඥාව" },
+      { id: 55, category: "governance", categoryLabel: "Governance & Politics", word: "Democracy", pron: "ඩිමොක්‍රසි", meaning: "ප්‍රජාතන්ත්‍රවාදය" },
+      { id: 56, category: "governance", categoryLabel: "Governance & Politics", word: "Diplomacy", pron: "ඩිප්ලෝමසි", meaning: "රාජ්‍ය තාන්ත්‍රිකභාවය" },
+      { id: 57, category: "governance", categoryLabel: "Governance & Politics", word: "Dissolve", pron: "ඩිසොල්ව්", meaning: "විසුරුවා හරිනවා (පාර්ලිමේන්තුව වැනි)" },
+      { id: 58, category: "governance", categoryLabel: "Governance & Politics", word: "Embargo", pron: "එම්බාගෝ", meaning: "වෙළඳ තහනම" },
+      { id: 59, category: "governance", categoryLabel: "Governance & Politics", word: "Executive", pron: "එග්සෙකියුටිව්", meaning: "විධායකය" },
+      { id: 60, category: "governance", categoryLabel: "Governance & Politics", word: "Franchise", pron: "ෆ්‍රැන්චයිස්", meaning: "ඡන්ද බලය" },
+      { id: 61, category: "governance", categoryLabel: "Governance & Politics", word: "Hegemony", pron: "හෙජමනි", meaning: "ආධිපත්‍යය" },
+      { id: 62, category: "governance", categoryLabel: "Governance & Politics", word: "Ideology", pron: "අයිඩියොලොජි", meaning: "මතවාදය" },
+      { id: 63, category: "governance", categoryLabel: "Governance & Politics", word: "Legislature", pron: "ලෙජිස්ලේචර්", meaning: "ව්‍යවස්ථාදායකය" },
+      { id: 64, category: "governance", categoryLabel: "Governance & Politics", word: "Manifesto", pron: "මැනිෆෙස්ටෝ", meaning: "ප්‍රතිපත්ති ප්‍රකාශනය" },
+      { id: 65, category: "governance", categoryLabel: "Governance & Politics", word: "Monarchy", pron: "මොනාකි", meaning: "රාජාණ්ඩුව" },
+      { id: 66, category: "governance", categoryLabel: "Governance & Politics", word: "Ordinance", pron: "ඕඩිනන්ස්", meaning: "ආඥා පනත" },
+      { id: 67, category: "governance", categoryLabel: "Governance & Politics", word: "Referendum", pron: "රෙෆරෙන්ඩම්", meaning: "ජනමත විචාරණය" },
+      { id: 68, category: "governance", categoryLabel: "Governance & Politics", word: "Regime", pron: "රෙජීම්", meaning: "පාලන තන්ත්‍රය" },
+      { id: 69, category: "governance", categoryLabel: "Governance & Politics", word: "Sovereignty", pron: "සොව්රින්ටි", meaning: "ස්වෛරීභාවය" },
+      { id: 70, category: "governance", categoryLabel: "Governance & Politics", word: "Tyranny", pron: "ටිරනි", meaning: "කෲර පාලනය / ඒකාධිපතිත්වය" },
+
+      // 3. Advanced Academic & Comprehension Vocabulary (30 words)
+      { id: 71, category: "academic", categoryLabel: "Advanced Academic", word: "Abstain", pron: "ඇබ්ස්ටේන්", meaning: "වැළකී සිටිනවා (ඡන්දය දීමෙන් වැනි)" },
+      { id: 72, category: "academic", categoryLabel: "Advanced Academic", word: "Advocate", pron: "ඇඩ්වකේට්", meaning: "පෙනී සිටිනවා / පක්ෂව කතා කරනවා" },
+      { id: 73, category: "academic", categoryLabel: "Advanced Academic", word: "Ambiguous", pron: "ඇම්බිගියුවස්", meaning: "අපැහැදිලි / දෙයාකාර අර්ථ ඇති" },
+      { id: 74, category: "academic", categoryLabel: "Advanced Academic", word: "Arbitrary", pron: "ආබිට්‍රරි", meaning: "අත්තනෝමතික" },
+      { id: 75, category: "academic", categoryLabel: "Advanced Academic", word: "Coerce", pron: "කෝඅර්ස්", meaning: "බලහත්කාරයෙන් යමක් කරවනවා" },
+      { id: 76, category: "academic", categoryLabel: "Advanced Academic", word: "Compel", pron: "කම්පෙල්", meaning: "බල කරනවා" },
+      { id: 77, category: "academic", categoryLabel: "Advanced Academic", word: "Concur", pron: "කන්කර්", meaning: "එකඟ වෙනවා" },
+      { id: 78, category: "academic", categoryLabel: "Advanced Academic", word: "Condemn", pron: "කන්ඩෙම්", meaning: "හෙළා දකිනවා" },
+      { id: 79, category: "academic", categoryLabel: "Advanced Academic", word: "Consensus", pron: "කන්සෙන්සස්", meaning: "පොදු එකඟතාවය" },
+      { id: 80, category: "academic", categoryLabel: "Advanced Academic", word: "Contradict", pron: "කොන්ට්‍රඩික්ට්", meaning: "පරස්පර විරෝධී වෙනවා" },
+      { id: 81, category: "academic", categoryLabel: "Advanced Academic", word: "Credible", pron: "ක්‍රෙඩිබල්", meaning: "විශ්වාස කළ හැකි" },
+      { id: 82, category: "academic", categoryLabel: "Advanced Academic", word: "Culprit", pron: "කල්ප්‍රිට්", meaning: "වරදකරු" },
+      { id: 83, category: "academic", categoryLabel: "Advanced Academic", word: "Deter", pron: "ඩිටර්", meaning: "වළක්වනවා / අධෛර්යමත් කරනවා" },
+      { id: 84, category: "academic", categoryLabel: "Advanced Academic", word: "Discriminate", pron: "ඩිස්ක්‍රිමිනේට්", meaning: "වෙනස් කොට සලකනවා" },
+      { id: 85, category: "academic", categoryLabel: "Advanced Academic", word: "Eloquent", pron: "එලොක්වන්ට්", meaning: "චතුර (කථිකත්වය)" },
+      { id: 86, category: "academic", categoryLabel: "Advanced Academic", word: "Eradicate", pron: "ඉරැඩිකේට්", meaning: "මුලිනුපුටා දමනවා" },
+      { id: 87, category: "academic", categoryLabel: "Advanced Academic", word: "Exempt", pron: "එග්සෙම්ප්ට්", meaning: "නිදහස් කරනවා (බදු හෝ නීතියකින්)" },
+      { id: 88, category: "academic", categoryLabel: "Advanced Academic", word: "Explicit", pron: "එක්ස්ප්ලිසිට්", meaning: "පැහැදිලි / සෘජු" },
+      { id: 89, category: "academic", categoryLabel: "Advanced Academic", word: "Fabricate", pron: "ෆැබ්‍රිකේට්", meaning: "ගොතනවා (බොරු සාක්ෂි හෝ කතා)" },
+      { id: 90, category: "academic", categoryLabel: "Advanced Academic", word: "Impartial", pron: "ඉම්පාෂල්", meaning: "අපක්ෂපාතී" },
+      { id: 91, category: "academic", categoryLabel: "Advanced Academic", word: "Implicit", pron: "ඉම්ප්ලිසිට්", meaning: "ව්‍යංගයෙන් කියවෙන / අන්තර්ගත" },
+      { id: 92, category: "academic", categoryLabel: "Advanced Academic", word: "Inevitable", pron: "ඉනෙවිටබල්", meaning: "වැළැක්විය නොහැකි" },
+      { id: 93, category: "academic", categoryLabel: "Advanced Academic", word: "Infringe", pron: "ඉන්ෆ්‍රින්ජ්", meaning: "උල්ලංඝනය කරනවා (අයිතිවාසිකම් වැනි)" },
+      { id: 94, category: "academic", categoryLabel: "Advanced Academic", word: "Mitigate", pron: "මිටිගේට්", meaning: "අවම කරනවා / සමනය කරනවා" },
+      { id: 95, category: "academic", categoryLabel: "Advanced Academic", word: "Obsolete", pron: "ඔබ්සොලීට්", meaning: "යල් පැන ගිය" },
+      { id: 96, category: "academic", categoryLabel: "Advanced Academic", word: "Plausible", pron: "ප්ලෝසිබල්", meaning: "පිළිගත හැකි / සාධාරණ බව පෙනෙන" },
+      { id: 97, category: "academic", categoryLabel: "Advanced Academic", word: "Prejudice", pron: "ප්‍රෙජුඩිස්", meaning: "අගතිය / පූර්ව විනිශ්චය" },
+      { id: 98, category: "academic", categoryLabel: "Advanced Academic", word: "Prohibit", pron: "ප්‍රොහිබිට්", meaning: "තහනම් කරනවා" },
+      { id: 99, category: "academic", categoryLabel: "Advanced Academic", word: "Stringent", pron: "ස්ට්‍රින්ජන්ට්", meaning: "දැඩි (නීති රීති වැනි)" },
+      { id: 100, category: "academic", categoryLabel: "Advanced Academic", word: "Violate", pron: "වයලේට්", meaning: "කඩ කරනවා / උල්ලංඝනය කරනවා" }
+    ];
+
+    // Quiz State Variables
+    let selectedCategory = "all";
+    let selectedLength = "10";
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let wrongAnswers = [];
+
+    // Initialize Setup Button Listeners
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.classList.remove("active", "border-indigo-600", "bg-indigo-50/70");
+          b.classList.add("border-slate-200", "bg-white");
+        });
+        btn.classList.add("active", "border-indigo-600", "bg-indigo-50/70");
+        btn.classList.remove("border-slate-200", "bg-white");
+        selectedCategory = btn.dataset.category;
+      });
+    });
+
+    document.querySelectorAll(".len-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".len-btn").forEach(b => {
+          b.classList.remove("active", "border-indigo-600", "bg-indigo-50/70", "text-indigo-900");
+          b.classList.add("border-slate-200", "bg-white", "text-slate-700");
+        });
+        btn.classList.add("active", "border-indigo-600", "bg-indigo-50/70", "text-indigo-900");
+        btn.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+        selectedLength = btn.dataset.length;
+      });
+    });
+
+    // Fisher-Yates Shuffle Utility
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Start Quiz Handler
+    function startQuiz() {
+      // Filter words by selected category
+      let pool = selectedCategory === "all"
+        ? [...VOCAB_DATA]
+        : VOCAB_DATA.filter(item => item.category === selectedCategory);
+
+      // Shuffle pool and slice to requested length
+      pool = shuffleArray(pool);
+      if (selectedLength !== "all") {
+        const count = parseInt(selectedLength, 10);
+        pool = pool.slice(0, Math.min(count, pool.length));
+      }
+
+      // Generate 4 options (1 correct + 3 distractors) for each question
+      quizQuestions = pool.map(targetItem => {
+        // Prefer distractors from same category when possible for realistic challenge
+        let sameCatDistractors = VOCAB_DATA.filter(w => w.id !== targetItem.id && w.category === targetItem.category);
+        let otherDistractors = VOCAB_DATA.filter(w => w.id !== targetItem.id && w.category !== targetItem.category);
+
+        let distractors = shuffleArray(sameCatDistractors).slice(0, 3);
+        if (distractors.length < 3) {
+          distractors = distractors.concat(shuffleArray(otherDistractors).slice(0, 3 - distractors.length));
+        }
+
+        const options = shuffleArray([
+          { text: targetItem.meaning, isCorrect: true },
+          ...distractors.map(d => ({ text: d.meaning, isCorrect: false }))
+        ]);
+
+        return {
+          ...targetItem,
+          options
+        };
+      });
+
+      // Reset state
+      currentIndex = 0;
+      score = 0;
+      wrongAnswers = [];
+      document.getElementById("liveScore").textContent = "0";
+
+      // Switch screens
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("headerHomeBtn").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+
+      // Update header indicators
+      document.getElementById("questionCounterBadge").textContent = `Question ${currentIndex + 1} / ${total}`;
+      document.getElementById("categoryBadge").textContent = q.categoryLabel;
+      const progressPct = ((currentIndex + 1) / total) * 100;
+      document.getElementById("progressBar").style.width = `${progressPct}%`;
+
+      // Update word & pronunciation
+      document.getElementById("currentWord").textContent = q.word;
+      document.getElementById("currentPronunciation").textContent = q.pron;
+
+      // Reset feedback & navigation buttons
+      const feedbackBanner = document.getElementById("feedbackBanner");
+      feedbackBanner.classList.add("hidden");
+      feedbackBanner.innerHTML = "";
+
+      document.getElementById("skipBtn").classList.remove("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+      document.getElementById("nextBtnText").textContent =
+        currentIndex === total - 1 ? "ප්‍රතිඵල බලන්න (Finish)" : "ඊළඟ ප්‍රශ්නය (Next)";
+
+      // Render option buttons
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-center gap-3.5 group";
+        btn.innerHTML = `
+          <span class="opt-letter w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-800 font-bold text-sm flex items-center justify-center shrink-0 transition">
+            ${letters[idx]}
+          </span>
+          <span class="sinhala-text text-sm sm:text-base font-medium text-slate-800 flex-1">
+            ${opt.text}
+          </span>
+          <span class="opt-icon text-lg font-bold hidden"></span>
+        `;
+        btn.addEventListener("click", () => handleAnswerSelect(idx, btn));
+        container.appendChild(btn);
+      });
+    }
+
+    // Handle Option Selection
+    function handleAnswerSelect(selectedIdx, selectedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = quizQuestions[currentIndex];
+      const chosenOption = q.options[selectedIdx];
+      const allBtns = document.querySelectorAll(".opt-btn");
+      const feedbackBanner = document.getElementById("feedbackBanner");
+
+      // Disable all option buttons
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:border-indigo-400", "hover:bg-indigo-50/40");
+        const isCorrectOpt = q.options[idx].isCorrect;
+
+        if (isCorrectOpt) {
+          btn.classList.remove("border-slate-200");
+          btn.classList.add("border-emerald-500", "bg-emerald-50");
+          const badge = btn.querySelector(".opt-letter");
+          badge.classList.remove("bg-slate-100", "text-slate-700");
+          badge.classList.add("bg-emerald-600", "text-white");
+          const icon = btn.querySelector(".opt-icon");
+          icon.textContent = "✓";
+          icon.classList.remove("hidden");
+          icon.classList.add("text-emerald-600");
+        }
+      });
+
+      if (chosenOption.isCorrect) {
+        score++;
+        document.getElementById("liveScore").textContent = score;
+        feedbackBanner.className = "mt-5 p-4 rounded-xl text-sm font-semibold sinhala-text bg-emerald-50 text-emerald-800 border border-emerald-200";
+        feedbackBanner.innerHTML = `✓ නිවැරදියි! <span class="font-bold">"${q.word}"</span> (${q.pron}) යන්නෙහි අර්ථය <span class="underline">${q.meaning}</span> වේ.`;
+      } else {
+        // Highlight wrong choice in red
+        selectedBtn.classList.remove("border-slate-200");
+        selectedBtn.classList.add("border-rose-500", "bg-rose-50");
+        const badge = selectedBtn.querySelector(".opt-letter");
+        badge.classList.remove("bg-slate-100", "text-slate-700");
+        badge.classList.add("bg-rose-600", "text-white");
+        const icon = selectedBtn.querySelector(".opt-icon");
+        icon.textContent = "✕";
+        icon.classList.remove("hidden");
+        icon.classList.add("text-rose-600");
+
+        // Record mistake for review
+        wrongAnswers.push({
+          word: q.word,
+          pron: q.pron,
+          correctMeaning: q.meaning,
+          userChoice: chosenOption.text
+        });
+
+        feedbackBanner.className = "mt-5 p-4 rounded-xl text-sm font-semibold sinhala-text bg-rose-50 text-rose-800 border border-rose-200";
+        feedbackBanner.innerHTML = `✕ වැරදියි! <span class="font-bold">"${q.word}"</span> (${q.pron}) යන්නෙහි නිවැරදි අර්ථය: <span class="font-bold underline">${q.meaning}</span>`;
+      }
+
+      feedbackBanner.classList.remove("hidden");
+      document.getElementById("skipBtn").classList.add("hidden");
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    // Skip Current Question
+    function skipQuestion() {
+      if (answeredCurrent) return;
+      const q = quizQuestions[currentIndex];
+      wrongAnswers.push({
+        word: q.word,
+        pron: q.pron,
+        correctMeaning: q.meaning,
+        userChoice: "මඟ හරින ලදී (Skipped)"
+      });
+      nextQuestion();
+    }
+
+    // Advance to Next Question or Finish
+    function nextQuestion() {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // Show Final Results Summary
+    function showResults() {
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.remove("hidden");
+
+      const total = quizQuestions.length;
+      const wrongCount = total - score;
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById("finalPercentage").textContent = `${pct}%`;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statCorrect").textContent = score;
+      document.getElementById("statWrong").textContent = wrongCount;
+
+      // Grade feedback in Sinhala
+      const titleEl = document.getElementById("finalGradeTitle");
+      const descEl = document.getElementById("finalGradeDesc");
+
+      if (pct >= 85) {
+        titleEl.textContent = "අති විශිෂ්ටයි! (Outstanding!)";
+        descEl.textContent = "ඔබ LLB ප්‍රවේශ විභාග ඉංග්‍රීසි වචන මාලාව පිළිබඳ ඉහළම දක්ෂතාවයක් පෙන්නුම් කර ඇත.";
+      } else if (pct >= 65) {
+        titleEl.textContent = "ඉතා හොඳයි! (Very Good!)";
+        descEl.textContent = "ඔබ බොහෝ වචන නිවැරදිව හඳුනාගෙන ඇත. වැරදුණු වචන කිහිපය නැවත පුහුණු වන්න.";
+      } else if (pct >= 45) {
+        titleEl.textContent = "සාමාන්‍ය මට්ටමකි (Good Effort!)";
+        descEl.textContent = "තවදුරටත් වචනවල තේරුම් සහ උච්චාරණය පාඩම් කර නැවත උත්සාහ කරන්න.";
+      } else {
+        titleEl.textContent = "තවදුරටත් පුහුණු වන්න (Keep Practicing!)";
+        descEl.textContent = "පහත දැක්වෙන වැරදුණු වචන ලැයිස්තුව හොඳින් අධ්‍යයනය කර නැවත ප්‍රශ්න පත්‍රයට මුහුණ දෙන්න.";
+      }
+
+      // Render Wrong Answers Review List
+      const reviewSection = document.getElementById("reviewSection");
+      const listEl = document.getElementById("wrongAnswersList");
+      listEl.innerHTML = "";
+
+      if (wrongAnswers.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center font-semibold sinhala-text">
+            🎉 සුබ පැතුම්! ඔබ සියලුම ප්‍රශ්න සඳහා නිවැරදි පිළිතුරු ලබා දී ඇත.
+          </div>
+        `;
+      } else {
+        wrongAnswers.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-base">${idx + 1}. ${item.word}</span>
+                <span class="text-xs font-semibold text-rose-700 bg-rose-100 px-2 py-0.5 rounded sinhala-text">${item.pron}</span>
+                <button type="button" onclick="speakWord('${item.word}')" class="text-indigo-600 hover:text-indigo-800 p-1" title="Listen">
+                  🔊
+                </button>
+              </div>
+              <p class="text-xs text-rose-600 sinhala-text mt-1">ඔබේ පිළිතුර: ${item.userChoice}</p>
+              <p class="text-sm text-emerald-700 font-semibold sinhala-text mt-0.5">නිවැරදි අර්ථය: ${item.correctMeaning}</p>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+    }
+
+    // Retake Quiz with Same Settings
+    function retakeSameQuiz() {
+      startQuiz();
+    }
+
+    // Return to Setup Screen
+    function returnToHome() {
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("headerHomeBtn").classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
+    }
+
+    // Browser Web Speech API Pronunciation
+    function speakCurrentWord() {
+      const word = quizQuestions[currentIndex]?.word;
+      if (word) speakWord(word);
+    }
+
+    function speakWord(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = "en-GB";
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
